@@ -11,18 +11,29 @@ import SwiftData
 @main
 struct KipuApp: App {
     let container: ModelContainer
-    
+    @State private var unlocked = false
+
     init() {
         do {
             container = try ModelContainer(for: Account.self, Movement.self)
             Seeder.seedIfNeeded(context: container.mainContext)
         } catch {
-            fatalError("Could not create ModelCOntainer: \(error)")
+            fatalError("Could not create ModelContainer: \(error)")
         }
     }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if unlocked {
+                ContentView()
+                    .transition(.opacity)
+            } else {
+                LockView {
+                    withAnimation(.easeOut(duration: 0.3)) {
+                        unlocked = true
+                    }
+                }
+            }
         }
         .modelContainer(container)
     }
