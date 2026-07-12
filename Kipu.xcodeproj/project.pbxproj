@@ -37,9 +37,9 @@
 		81C528563003279A00D23AC7 = {
 			isa = PBXGroup;
 			children = (
-				81C528613003279A00D23AC7 /* Kipu */,
 				81C528603003279A00D23AC7 /* Products */,
 				81C528733003285600D23AC7 /* .gitignore */,
+				81C528613003279A00D23AC7 /* Kipu */,
 			);
 			sourceTree = "<group>";
 		};
