@@ -16,35 +16,44 @@ struct ContentView: View {
     }
 
     var body: some View {
-        ZStack {
-            Color.kipuBg.ignoresSafeArea()
+        NavigationStack {
+            ZStack {
+                Color.kipuBg.ignoresSafeArea()
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Kipu")
-                            .font(.kipuTitle)
-                            .foregroundStyle(Color.kipuInk)
-                        Text("tu dinero, anudado")
-                            .font(.kipuLabel)
-                            .foregroundStyle(Color.kipuInkSoft)
-                    }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 24) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Kipu")
+                                .font(.kipuTitle)
+                                .foregroundStyle(Color.kipuInk)
+                            Text("tu dinero, anudado")
+                                .font(.kipuLabel)
+                                .foregroundStyle(Color.kipuInkSoft)
+                        }
 
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Balance total")
-                            .font(.kipuLabel)
-                            .foregroundStyle(Color.kipuInkSoft)
-                        Text(totalBalance, format: .currency(code: "USD"))
-                            .font(.kipuAmount(40))
-                            .foregroundStyle(Color.kipuInk)
-                            .contentTransition(.numericText())
-                    }
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Balance total")
+                                .font(.kipuLabel)
+                                .foregroundStyle(Color.kipuInkSoft)
+                            Text(totalBalance, format: .currency(code: "USD"))
+                                .font(.kipuAmount(40))
+                                .foregroundStyle(Color.kipuInk)
+                                .contentTransition(.numericText())
+                        }
 
-                    ForEach(accounts) { account in
-                        AccountCard(account: account)
+                        ForEach(accounts) { account in
+                            NavigationLink(value: account) {
+                                AccountCard(account: account)
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
+                    .padding(24)
                 }
-                .padding(24)
+            }
+            .navigationBarHidden(true)
+            .navigationDestination(for: Account.self) { account in
+                AccountDetailView(account: account)
             }
         }
         .preferredColorScheme(.dark)
