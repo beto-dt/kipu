@@ -1,0 +1,15 @@
+ # Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+
+# macOS
+.DS_Store
+
+# Secrets (por costumbre — esta app no tiene backend, pero el hábito se queda)
+*.p8
+*.p12
+*.mobileprovision
+.env*

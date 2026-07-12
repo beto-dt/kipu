@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		81C528753003285B00D23AC7 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 81C528733003285600D23AC7 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		81C5285F3003279A00D23AC7 /* Kipu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kipu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		81C528733003285600D23AC7 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -34,6 +39,7 @@
 			children = (
 				81C528613003279A00D23AC7 /* Kipu */,
 				81C528603003279A00D23AC7 /* Products */,
+				81C528733003285600D23AC7 /* .gitignore */,
 			);
 			sourceTree = "<group>";
 		};
@@ -109,6 +115,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				81C528753003285B00D23AC7 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
