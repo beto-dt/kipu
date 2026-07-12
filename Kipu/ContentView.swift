@@ -60,6 +60,7 @@ struct ContentView: View {
                                 .foregroundStyle(Color.kipuBg)
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
+                        SpendingChart()
                     }
                     .padding(24)
                 }
