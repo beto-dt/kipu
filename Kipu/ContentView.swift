@@ -10,6 +10,7 @@ import SwiftData
 
 struct ContentView: View {
     @Query(sort: \Account.order) private var accounts: [Account]
+    @State private var showTransfer = false
 
     private var totalBalance: Decimal {
         accounts.reduce(0) { $0 + $1.balance }
@@ -47,6 +48,18 @@ struct ContentView: View {
                             }
                             .buttonStyle(.plain)
                         }
+
+                        Button {
+                            showTransfer = true
+                        } label: {
+                            Label("Transferir", systemImage: "arrow.left.arrow.right")
+                                .font(.kipuBody.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 16)
+                                .background(Color.kipuGold)
+                                .foregroundStyle(Color.kipuBg)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
                     }
                     .padding(24)
                 }
@@ -54,6 +67,9 @@ struct ContentView: View {
             .navigationBarHidden(true)
             .navigationDestination(for: Account.self) { account in
                 AccountDetailView(account: account)
+            }
+            .sheet(isPresented: $showTransfer) {
+                TransferView()
             }
         }
         .preferredColorScheme(.dark)
